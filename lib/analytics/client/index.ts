@@ -1,2 +1,2 @@
-export { trackPageView, identifyVisitorFromFingerprint } from "./send-events";
-export { capturePostHogEvent, initPostHog } from "./posthog";
+export { identifyVisitorFromFingerprint } from "./send-events";
+export { capturePostHogEvent, capturePostHogException } from "./posthog";

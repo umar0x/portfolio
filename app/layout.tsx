@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Suspense } from "react";
 
-import { AnalyticsTracker } from "@/components/system/analytics";
 import { DeferredFingerprintVisitor } from "@/components/system/analytics/deferred-visitor";
 import { NavigationLoader } from "./_shared/navigation/navigation-loader";
 import { PathMemoryTracker } from "./_shared/navigation/path-memory-tracker";
@@ -119,11 +118,9 @@ export default function RootLayout({
         suppressHydrationWarning
         className="flex min-h-full flex-col overflow-x-hidden"
       >
-        {/* Warm up the two analytics origins before first-byte JS runs.
-            React 19 hoists these <link> tags into <head>. */}
+        {/* Warm up the Fingerprint origin before first-byte JS runs.
+            React 19 hoists this <link> tag into <head>. */}
         <link rel="preconnect" href="https://ap.api.fpjs.io" />
-        <link rel="preconnect" href="https://us.i.posthog.com" />
-        <link rel="preconnect" href="https://us-assets.i.posthog.com" />
 
         <a
           href="#main"
@@ -134,10 +131,7 @@ export default function RootLayout({
 
         <JsonLd data={getRootSiteJsonLd()} />
         {children}
-        {/* Fingerprint identification + PostHog both load off the critical
-            path (idle / on-demand) — telemetry never blocks first paint. */}
         <DeferredFingerprintVisitor />
-        <AnalyticsTracker />
         <Suspense fallback={null}>
           <PathMemoryTracker />
         </Suspense>

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
+import { capturePostHogException } from "@/lib/analytics/client";
+
 type GlobalErrorProps = Readonly<{
   error: Error & { digest?: string };
   reset: () => void;
@@ -11,6 +13,7 @@ type GlobalErrorProps = Readonly<{
 /** Root crash boundary — same minimal layout with inline styles. */
 export default function GlobalError({ error, reset }: GlobalErrorProps) {
   useEffect(() => {
+    capturePostHogException(error);
     console.error(error);
   }, [error]);
 

@@ -11,6 +11,7 @@
 
 import { useEffect, useState } from "react";
 
+import { capturePostHogEvent } from "@/lib/analytics/client";
 import { siteConfig } from "@/lib/site";
 
 const chipClassName =
@@ -58,6 +59,7 @@ export function ShareLinks({ title, url, tags = [] }: ShareLinksProps) {
         ok = false;
       }
     }
+    if (ok) capturePostHogEvent("blog_link_copied");
     setCopied(ok);
   };
 
@@ -71,6 +73,7 @@ export function ShareLinks({ title, url, tags = [] }: ShareLinksProps) {
         target="_blank"
         rel="noreferrer noopener"
         aria-label="Share on X (formerly Twitter)"
+        onClick={() => capturePostHogEvent("blog_post_shared")}
         className={chipClassName}
       >
         x

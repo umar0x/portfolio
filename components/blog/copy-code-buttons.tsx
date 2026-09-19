@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+import { capturePostHogEvent } from "@/lib/analytics/client";
+
 /**
  * Copy-code button — progressively enhances every <pre> block in a blog post.
  * Injected via JS (not SSR'd) so the static HTML stays clean; if JS fails,
@@ -68,6 +70,7 @@ export function CopyCodeButtons() {
         }
 
         if (copied) {
+          capturePostHogEvent("blog_code_copied");
           button.textContent = "copied";
           button.dataset["copied"] = "true";
           setTimeout(() => {

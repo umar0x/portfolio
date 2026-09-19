@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
+import { capturePostHogEvent } from "@/lib/analytics/client";
 import { cn } from "@/lib/cn";
 import { siteConfig } from "@/lib/site";
 
@@ -47,6 +48,7 @@ export function CopyEmail({
       document.body.removeChild(field);
     }
 
+    capturePostHogEvent("contact_email_copy_requested");
     setCopied(true);
     if (resetTimer.current) clearTimeout(resetTimer.current);
     resetTimer.current = setTimeout(() => setCopied(false), 1600);

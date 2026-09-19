@@ -1,0 +1,43 @@
+{
+  "name": "umar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal portfolio & blog for Umar Pathan (umar0x) — security researcher & reverse engineer.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx serve out",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fingerprint/react": "^3.2.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.45.0",
+    "marked": "^18.0.7",
+    "next": "16.3.5",
+    "posthog-js": "^1.430.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.5",
+    "prettier": "^3.9.6",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "serve": "^14.2.6",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~5.9.3"
+  }
+}

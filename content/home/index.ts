@@ -23,7 +23,7 @@ export const home: HomeContent = {
           "You can find me on ",
           { text: "GitHub", href: "https://github.com/umar0x" },
           ", ",
-          { text: "X", href: "https://x.com/umar0x" },
+          { text: "X", href: "https://x.com/umar_sys" },
           ", ",
           { text: "Bluesky", href: "https://bsky.app/profile/umar.ac" },
           ", or write to ",
@@ -38,15 +38,6 @@ export const home: HomeContent = {
       paragraphs: [
         [
           "Vulnerability research, parser differentials, and memory-safety archaeology in the software everyone runs and nobody audits. FFmpeg, media stacks, legacy decoders: code that has been quietly parsing untrusted input for decades.",
-        ],
-      ],
-    },
-
-    {
-      heading: "How I work",
-      paragraphs: [
-        [
-          "Most of what I research starts small: a weird crash, an impossible state, a line of code nobody has touched in years. The interesting part is proving why it was exploitable at all.",
         ],
       ],
     },
@@ -67,6 +58,7 @@ export const home: HomeContent = {
 
   links: [
     { label: "Blog", href: "/blog" },
+    { label: "CVEs", href: "/cves" },
     { label: "GitHub", href: "https://github.com/umar0x" },
     { label: "X", href: "https://x.com/umar_sys" },
     { label: "Bluesky", href: "https://bsky.app/profile/umar.ac" },

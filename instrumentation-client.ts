@@ -20,6 +20,12 @@ if (!projectToken) {
     api_host: host,
     defaults: "2026-01-30",
     capture_exceptions: true,
+    capture_pageview: true, // route changes included
+    capture_pageleave: true, // exit events for accurate time-on-page
+    autocapture: true, // element clicks, form submits
+    rageclick: false, // not needed on a reading site
+    persistence: "localStorage+cookie",
+    disable_session_recording: true,
     debug: process.env.NODE_ENV === "development",
   });
 }

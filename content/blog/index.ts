@@ -10,8 +10,16 @@
 import { blog } from "./config";
 import type { BlogPost } from "./types";
 import ffmpegPostModule from "./posts/i-fixed-a-bug-that-lived-in-ffmpeg-for-8-years";
+import vvcEntryPointsPostModule from "./posts/two-counts-one-array";
+import cAresPostModule from "./posts/the-decoder-that-reads-your-dns";
+import decompressPostModule from "./posts/the-124-byte-archive-that-reads-itself";
+import decoderMemoryPostModule from "./posts/what-the-decoder-remembered";
 
 const ffmpegPost: BlogPost = ffmpegPostModule;
+const vvcEntryPointsPost: BlogPost = vvcEntryPointsPostModule;
+const cAresPost: BlogPost = cAresPostModule;
+const decompressPost: BlogPost = decompressPostModule;
+const decoderMemoryPost: BlogPost = decoderMemoryPostModule;
 
 const BASE_PATH = blog.basePath;
 
@@ -60,7 +68,13 @@ function resolve(post: BlogPost): ResolvedPost {
 }
 
 /** Every imported post resolved and sorted newest first (drafts included). */
-const resolvedAll = [ffmpegPost]
+const resolvedAll = [
+  ffmpegPost,
+  vvcEntryPointsPost,
+  cAresPost,
+  decompressPost,
+  decoderMemoryPost,
+]
   .map(resolve)
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 

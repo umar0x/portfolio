@@ -9,11 +9,7 @@ const post: BlogPost = {
   tags: ["security", "ffmpeg", "c", "cve"],
   image: "/og/i-fixed-a-bug-that-lived-in-ffmpeg-for-8-years.png",
   featured: true,
-  body: `> Reposted from [dev.to/umarpathan/i-fixed-a-bug-that-lived-in-ffmpeg-for-8-years-27db](https://dev.to/umarpathan/i-fixed-a-bug-that-lived-in-ffmpeg-for-8-years-27db)  -  originally published on DEV.
-
-_This is a submission for [DEV's Summer Bug Smash: Clear the Lineup](https://dev.to/bugsmash) powered by [Sentry](https://sentry.io/)._
-
-## Project Overview
+  body: `## Project Overview
 
 FFmpeg is the decoder underneath most of the internet's video. If you have ever uploaded a clip, watched a stream, or generated a thumbnail, some version of FFmpeg probably touched that file. Buried inside \`libavcodec\` is a decoder for RASC, the format used by RemotelyAnywhere's old screen capture tool. It is not a format most people have heard of. It is also not a format anyone checks twice before feeding to a transcoder, which is exactly why bugs in it can sit quietly for years.
 
@@ -225,14 +221,6 @@ Run type: 13 (per-iteration 32-bit fill from bitstream)
 \`\`\`
 
 **The fix.** Bikini's writeup described the shape a fix would need to take. I wrote the actual patch, tested it against both geometries and all four run types, confirmed a legitimate packet at the row boundary (\`x=124, w=4\` on a 128-wide frame, and \`x=60, w=4\` on a 64-wide frame) still decodes correctly under the patched build, and sent it to \`ffmpeg-security\`. Michael Niedermayer opened the public PR the next day, and it merged as-is a few hours after review.
-
-## Best Use of Google AI
-
-I did the root cause analysis and the fix by hand first, then used the same problem to see how far Gemini 3.1 Pro (High), running inside Google's Antigravity IDE, could get on its own.
-
-The prompt was deliberately narrow: analyze the codebase, focus on \`decode_dlta()\`, find the root cause. No hints about run types, no mention of the 128-byte question. It walked the same path I had: found the \`NEXT_LINE\` macro, flagged that the boundary check runs after the access instead of before, and identified the same four run types as affected. It then built its own reproduction, validated it statically against the source and dynamically against an ASAN build, and independently landed on the 128-byte scaling case, the exact detail bikini's original report never tested. Static reasoning and a real ASAN run agreeing with each other is a much stronger signal than either one alone, and getting there took about 40 minutes end to end, prompt to a working PoC plus a fix patch.
-
-I still read every line before anything went near \`ffmpeg-security\`. That is not optional on a patch touching a decoder this widely deployed, no matter who or what wrote the first draft. But as a way to compress the distance between "I have a bug report" and "I have an independently reproduced, independently root-caused, independently scaled confirmation of it," it earned its place in this workflow. I have used a lot of coding assistants for security work. Gemini 3.1 Pro, pointed at a specific function with a specific question, is the first one that gave me a second opinion worth taking seriously.
 
 ---
 

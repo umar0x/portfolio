@@ -7,8 +7,11 @@ const isPostHogConfigured = Boolean(
     process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim(),
 );
 
-export function identifyPostHogVisitor(visitorId: string) {
-  if (isPostHogConfigured) posthog.identify(visitorId);
+export function identifyPostHogVisitor(
+  visitorId: string,
+  options?: Parameters<typeof posthog.identify>[1],
+) {
+  if (isPostHogConfigured) posthog.identify(visitorId, options);
 }
 
 export function capturePostHogEvent(

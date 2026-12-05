@@ -30,11 +30,6 @@ export function AuthorCard() {
               Security Researcher
             </span>
           </p>
-          <p className="mt-1.5 max-w-[46ch] text-sm leading-relaxed text-neutral-500">
-            Independent security researcher reverse-engineering parsers and
-            daemons. FFmpeg, media stacks, memory-safety archaeology — one bug
-            at a time.
-          </p>
         </div>
       </div>
     </aside>

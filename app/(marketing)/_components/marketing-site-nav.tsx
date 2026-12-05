@@ -9,18 +9,18 @@ export function MarketingSiteNav() {
       <Link
         href="/"
         aria-label="Home"
-        className="-m-1.5 flex items-center rounded-[3px] p-1.5 transition-colors hover:bg-neutral-100"
+        className="-m-2 flex items-center rounded-[5px] p-2 transition-colors hover:bg-neutral-100"
       >
         <Image
           src="/avatar.png"
           alt=""
-          width={48}
-          height={48}
-          sizes="20px"
+          width={64}
+          height={64}
+          sizes="32px"
           quality={100}
           priority
           draggable={false}
-          className="block h-5 w-5 rounded-[3px] select-none [-webkit-user-drag:none]"
+          className="block h-7 w-7 rounded-[4px] select-none [-webkit-user-drag:none]"
         />
       </Link>
 

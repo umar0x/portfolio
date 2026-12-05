@@ -15,11 +15,14 @@ export function FingerprintVisitor() {
   useEffect(() => {
     if (!data?.visitor_id) return;
 
-    console.log(
-      `[fingerprint] visitor identified — event_id: ${data.event_id}, visitor_id: ${data.visitor_id}`,
-    );
-
-    identifyVisitorFromFingerprint(data.visitor_id);
+    const extra = data as unknown as Record<string, unknown>;
+    identifyVisitorFromFingerprint(data.visitor_id, {
+      confidence: typeof extra.confidence === "number" ? extra.confidence : undefined,
+      visitorFound: typeof extra.visitorFound === "boolean" ? extra.visitorFound : undefined,
+      incognito: typeof extra.incognito === "boolean" ? extra.incognito : undefined,
+      firstSeenAt: typeof extra.firstSeenAt === "string" ? extra.firstSeenAt : undefined,
+      lastSeenAt: typeof extra.lastSeenAt === "string" ? extra.lastSeenAt : undefined,
+    });
   }, [data]);
 
   useEffect(() => {

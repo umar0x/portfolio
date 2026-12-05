@@ -84,10 +84,10 @@ export default function HomePage() {
             >
               {home.name}
             </h1>
-            <p className="mt-2 text-sm text-neutral-500">{home.role}</p>
+            <p className="mt-2 text-sm text-neutral-500 md:text-base">{home.role}</p>
           </MarketingGoBack>
 
-          <div className="mt-8 space-y-6 text-sm leading-relaxed text-neutral-700">
+          <div className="mt-8 space-y-6 text-sm leading-relaxed text-neutral-700 md:text-base">
             {home.sections.map((section) => (
               <section key={section.heading}>
                 <h2 className="font-semibold text-neutral-900">
@@ -108,7 +108,7 @@ export default function HomePage() {
           </div>
 
           {/* No bottom padding: the footer junction owns the closing air. */}
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-10 flex flex-wrap gap-x-5 gap-y-2.5 md:gap-4">
             {home.links.map((link) =>
               link.email ? (
                 <CopyEmail

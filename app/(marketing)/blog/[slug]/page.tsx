@@ -280,6 +280,12 @@ export default async function BlogPostPage({
                 <CopyEmail className="text-sm font-medium underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500">
                   Email
                 </CopyEmail>
+                <Link
+                  href="/cves"
+                  className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
+                >
+                  CVEs
+                </Link>
               </div>
             </div>
           </article>

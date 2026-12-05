@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${siteConfig.url}/cves`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...allPosts.map((post) => ({
       url: `${siteConfig.url}${post.url}`,
       lastModified: new Date(`${post.updated ?? post.date}T00:00:00Z`),

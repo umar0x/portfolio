@@ -103,7 +103,6 @@ function PostRow({ post }: { post: ResolvedPost }) {
 }
 
 export default function BlogIndexPage() {
-  const totalWords = allPosts.reduce((sum, post) => sum + post.wordCount, 0);
   const [lead, ...rest] = listedPosts;
 
   return (
@@ -127,17 +126,13 @@ export default function BlogIndexPage() {
         <main id="main" className="w-full max-w-xl">
           <MarketingGoBack>
             <h1 className="font-serif text-3xl text-neutral-900">Blog</h1>
-            <p className="mt-2 text-sm text-pretty text-neutral-500">
+            <p className="mt-2 text-sm text-pretty text-neutral-500 md:text-base">
               Long-form notes from reverse engineering sessions
             </p>
             <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-neutral-400 tabular-nums">
               <span>
                 {allPosts.length} {allPosts.length === 1 ? "post" : "posts"}
               </span>
-              <span aria-hidden className="text-neutral-300">
-                ·
-              </span>
-              <span>{totalWords.toLocaleString("en-US")} words</span>
               {blog.showRssLink ? (
                 <>
                   <span aria-hidden className="text-neutral-300">
@@ -222,6 +217,12 @@ export default function BlogIndexPage() {
             <CopyEmail className="text-sm font-medium underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500">
               Email
             </CopyEmail>
+            <Link
+              href="/cves"
+              className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
+            >
+              CVEs
+            </Link>
           </div>
         </main>
 

@@ -34,11 +34,11 @@ export const siteConfig = {
     jobTitle: "Security Researcher & Reverse Engineer",
     url: "https://umar.ac",
     email: "hello@umar.ac",
-    twitter: "@umar0x",
+    twitter: "@umar_sys",
   },
   socials: {
     github: "https://github.com/umar0x",
-    x: "https://x.com/umar0x",
+    x: "https://x.com/umar_sys",
     instagram: "https://instagram.com/umar.sys",
     bluesky: "https://bsky.app/profile/umar.ac",
     devto: "https://dev.to/umarpathan",

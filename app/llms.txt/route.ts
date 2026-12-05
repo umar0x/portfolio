@@ -1,4 +1,5 @@
 import { allPosts, allTags } from "@/content/blog";
+import { cves } from "@/content/cves";
 import { siteConfig } from "@/lib/site";
 
 /**
@@ -21,6 +22,7 @@ export function GET() {
     "",
     `- [Home](${base}/): security researcher and reverse engineer specializing in vulnerability research and CVEs.`,
     `- [Blog](${base}/blog): technical writeups on vulnerability research, reverse engineering.`,
+    `- [CVEs](${base}/cves): every CVE and security advisory credited to ${siteConfig.author.name}, with fix versions and links.`,
     `- [RSS feed](${base}/rss.xml): subscribe to every new post.`,
     "",
     "## Posts",
@@ -41,6 +43,19 @@ export function GET() {
         }`,
       );
     }
+  }
+
+  lines.push(
+    "",
+    "## CVEs",
+    "",
+    "- Every vulnerability below was found (and in most cases patched) by " +
+      `${siteConfig.author.name} (${siteConfig.author.alternateName}).`,
+  );
+  for (const cve of cves) {
+    lines.push(
+      `- [${cve.id}](${cve.href}): ${cve.title}. ${cve.summary} Fixed in ${cve.fixedIn}.${cve.pendingCve ? " CVE id pending on the advisory." : ""}`,
+    );
   }
 
   lines.push(

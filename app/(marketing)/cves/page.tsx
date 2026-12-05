@@ -5,7 +5,7 @@ import { FooterWaterfront } from "@/app/(marketing)/_components/footer-waterfron
 import { MarketingGoBack } from "@/app/(marketing)/_components/marketing-go-back";
 import { MarketingSiteNav } from "@/app/(marketing)/_components/marketing-site-nav";
 import { CopyEmail } from "@/components/contact/copy-email";
-import { cves } from "@/content/cves";
+import { cves, cveStats } from "@/content/cves";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
@@ -48,7 +48,7 @@ export default function CvesPage() {
               Vulnerabilities I reported, and in most cases patched
             </p>
             <p className="mt-4 font-mono text-xs text-neutral-400 tabular-nums">
-              {cves.length} advisories · first to last
+              {cves.length} advisories · {cveStats.pending} awaiting cve ids
             </p>
           </MarketingGoBack>
 
@@ -64,6 +64,14 @@ export default function CvesPage() {
                   >
                     {cve.id}
                   </a>
+                  {cve.ghsa ? (
+                    <span className="font-mono text-[10px] text-neutral-400 tabular-nums">
+                      {cve.ghsa}
+                    </span>
+                  ) : null}
+                  <span className="rounded border border-neutral-200 px-1.5 py-px font-mono text-[10px] text-neutral-500 tabular-nums">
+                    {cve.severity}
+                  </span>
                   {cve.pendingCve ? (
                     <span className="rounded border border-neutral-200 px-1.5 py-px font-mono text-[10px] text-neutral-500 tabular-nums">
                       cve pending

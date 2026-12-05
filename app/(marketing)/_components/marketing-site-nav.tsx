@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { BlogLink } from "@/app/_shared/blog-link";
+import { NavLinks } from "@/app/_shared/blog-link";
 
 export function MarketingSiteNav() {
   return (
@@ -24,7 +24,7 @@ export function MarketingSiteNav() {
         />
       </Link>
 
-      <BlogLink />
+      <NavLinks />
     </div>
   );
 }

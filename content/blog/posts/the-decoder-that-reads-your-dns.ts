@@ -52,7 +52,7 @@ Same class, different entry point. The query-completion callback invariant got f
 
 The third bug is my favourite of the three, because it is the kind you only find by asking "what does the fix expose?"
 
-\`ares_send_query_int()\` requeues a query after a connection error and then dereferences it. Fix Bug 1 by detaching the query before the callback, and this path now holds the only remaining reference while the callback, running inside \`end_query()\`, can free it. The ASAN trace:
+\`ares_send_query_int()\` sends a query, and on the error path requeues its sibling. The callback, running inside \`end_query()\`, calls \`ares_cancel()\`, which frees the sibling from under the requeue that is about to touch it. The ASAN trace:
 
 \`\`\`
 ERROR: AddressSanitizer: heap-use-after-free on address 0x50d000000138

@@ -24,7 +24,7 @@ export const blog: BlogSettings = {
   /** Show estimated reading time on listing rows and post pages. */
   showReadingTime: true,
   /** Show the word count in the post header meta row. */
-  showWordCount: true,
+  showWordCount: false,
   /** Words-per-minute used to derive reading time from the body. */
   wordsPerMinute: 210,
   /** Show tag chips on listing rows and post pages. */

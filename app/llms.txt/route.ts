@@ -3,7 +3,7 @@ import { cves } from "@/content/cves";
 import { siteConfig } from "@/lib/site";
 
 /**
- * /llms.txt — a machine-readable map of the site for LLM crawlers. Same
+ * /llms.txt: a machine-readable map of the site for LLM crawlers. Same
  * source of truth as the sitemap and the RSS feed: the build-time post
  * index, so it never drifts from what is published.
  */

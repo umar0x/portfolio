@@ -108,7 +108,7 @@ export default function CvesPage() {
             ))}
           </div>
 
-          {/* Signature exit row — same sign-off every page gives before the
+          {/* Signature exit row: same sign-off every page gives before the
               waterfront. */}
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
